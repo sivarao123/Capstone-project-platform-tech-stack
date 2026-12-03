@@ -1,26 +1,43 @@
-# Capstone project prototypes
+# CapstoneHub
 
-This repository contains the source for five interactive student capstone prototypes. Each demo runs with sample data in the browser.
+CapstoneHub is a university project management app. Sponsors propose projects, students apply and submit milestones, supervisors record feedback, examiners grade work, and administrators manage the project registry.
 
-| Project | Try this | Source |
-| --- | --- | --- |
-| SecureVote | Review and cast a sample ballot, then see the receipt and simulated tally. | [Component](src/app/demos/securevote-demo.jsx) |
-| EcoTrack | Compare buildings, inspect emissions readings, and change the sample daily target. | [Component](src/app/demos/ecotrack-demo.jsx) |
-| CertChain | Verify an original credential, then compare its SHA-256 fingerprint with an edited copy. | [Component](src/app/demos/certchain-demo.jsx) |
-| MindBridge | Pick a wellbeing prompt, view a scripted reply, and reset the conversation. | [Component](src/app/demos/mindbridge-demo.jsx) |
-| Smart Campus Navigation | Choose a destination and compare the shortest and step-free routes on a sample campus. | [Component](src/app/demos/smart-campus-demo.jsx) |
+| Role | Dashboard workflow |
+| --- | --- |
+| Student | Open the assigned project, submit milestones, and review feedback. |
+| Supervisor | Browse projects, review assigned student work, and log meetings. |
+| Examiner | Browse projects and record a six-criterion rubric. |
+| Sponsor | Submit project ideas and follow project progress. |
+| Administrator | Review proposals, allocate teams, and manage the project registry. |
 
-## Run locally
+## Local setup
 
-Use Node.js 20.9 or newer and npm. From the repository root, run:
+Use Node.js 20.9 or newer, npm, and a dedicated PostgreSQL development database. Set `DATABASE_URL` to that database’s connection string in your shell. Set `JWT_SECRET` to a random signing secret of at least 32 characters. The command below generates one for the current shell.
 
 ```sh
+export JWT_SECRET="$(openssl rand -hex 32)"
 npm ci
+npx prisma db push
+npm run seed
 npm run dev
 ```
 
-Open [the demo gallery on localhost](http://127.0.0.1:3000). If port 3000 is taken, use the URL printed by Next.js. CertChain uses Web Crypto on localhost or HTTPS. The gallery runs without account credentials, a database, or API keys.
+Open [CapstoneHub](http://127.0.0.1:3000). The local sign-in page has role buttons and five separate student project choices. If you want email/password autofill for the primary demo accounts, set `CAPSTONEHUB_LOCAL_DEMO_PASSWORD` to a password you choose before seeding and starting the server. Use a separate development database for the fictional fixture accounts. Public registration supports the Student role.
 
-## Prototype scope
+## Interactive capstone demos
 
-SecureVote uses a fictional ballot and simulated integrity indicators. EcoTrack uses sample meter readings. CertChain compares browser-generated hashes against an in-memory registry. MindBridge uses prepared responses. Smart Campus maps routes over a small, fictional floor plan.
+Open **Showcase → Try demo** to present the five prototypes.
+
+| Project | Interaction | Source |
+| --- | --- | --- |
+| SecureVote | Cast a sample ballot and view its receipt and simulated tally. | [SecureVote](src/app/demos/securevote-demo.jsx) |
+| EcoTrack | Compare sample buildings, emissions, and target alerts. | [EcoTrack](src/app/demos/ecotrack-demo.jsx) |
+| CertChain | Compare SHA-256 fingerprints for original and edited sample records. | [CertChain](src/app/demos/certchain-demo.jsx) |
+| MindBridge | Try preset wellbeing prompts and reset the scripted conversation. | [MindBridge](src/app/demos/mindbridge-demo.jsx) |
+| Smart Campus Navigation | Compare shortest and step-free routes on a fictional campus. | [Smart Campus](src/app/demos/smart-campus-demo.jsx) |
+
+## Stack and checks
+
+Next.js App Router, React, JavaScript, Tailwind CSS, Prisma, PostgreSQL, JWT sessions, Recharts, and Vitest. Run `npm test` for automated checks and `npm run build` for a production build. The app is a presentation demo. Use fictional data in its publicly readable catalog, workspaces, and showcase.
+
+The app is based on the [original CapstoneHub project](https://github.com/SarabdeepSBilkhu/CapstoneHub).

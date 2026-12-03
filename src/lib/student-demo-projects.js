@@ -1,0 +1,42 @@
+export const studentDemoProjects = [
+  {
+    projectId: 'smart-campus-nav',
+    title: 'Smart Campus Navigation System',
+    studentId: 'usr_student_1',
+    name: 'Alex Chen',
+    teamId: 'team_alpha',
+    teamName: 'GeoPath Innovators (Team Alpha)',
+  },
+  {
+    projectId: 'securevote-elections',
+    title: 'SecureVote',
+    studentId: 'usr_student_4',
+    name: 'Anika Rao',
+    teamId: 'team_securevote',
+    teamName: 'SecureVote',
+  },
+  {
+    projectId: 'ecotrack-campus',
+    title: 'EcoTrack',
+    studentId: 'usr_student_5',
+    name: 'Sofia Rivera',
+    teamId: 'team_ecotrack',
+    teamName: 'EcoTrack',
+  },
+  {
+    projectId: 'blockchain-credentials',
+    title: 'CertChain',
+    studentId: 'usr_student_3',
+    name: 'Liam Vance',
+    teamId: 'team_certchain',
+    teamName: 'CertChain',
+  },
+  {
+    projectId: 'ai-mental-health-bot',
+    title: 'MindBridge',
+    studentId: 'usr_student_2',
+    name: 'Maya Patel',
+    teamId: 'team_mindbridge',
+    teamName: 'MindBridge',
+  },
+];
